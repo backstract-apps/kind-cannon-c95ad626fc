@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: kind-cannon-c95ad626fc-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-737860-coll-db85ec25f2bf4734aba61ab8e0f15222/ # e.g. /infallible-naveen-... kind-cannon-c95ad626fc/
+  scaleTargetRef:
+    name: kind-cannon-c95ad626fc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: kind-cannon-c95ad626fc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
